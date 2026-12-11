@@ -24,6 +24,30 @@
           "value": "该问题考察能否在保留其余三个颜色类的距离要求时，提高四色填充染色中一个颜色类的距离要求。"
         }
       },
+      "review": {
+        "boundary_cases": "Graphs with no degree-three vertices do not have maximum local girth three. Leaves and empty color classes are allowed. Disconnected pairs satisfy any of the finite strict thresholds.",
+        "correspondence": {
+          "conclusion": "The positive Lean target requires a coloring of every graph that satisfies the assumptions, with four distinct label indices and the exact strict distance bounds.",
+          "correspondence": "The finite graph binder and decidable instances allow degree counts. The proof obligations use the triangle form of the maximum equality and extended graph distances on color fibers.",
+          "definitions": "Pages two and three supply the finite simple undirected domain, maximum degree, primary saturation definition, strict same-color separation and displayed maximum of local girths.",
+          "hypotheses": "The Lean assumptions bound every degree by three, bound the number of degree-three neighbors of each degree-three vertex by one, and require a nonempty degree-three set whose vertices all lie in triangles.",
+          "reviewer": "site-review-roFO-f3l2okv9bIW9Soy6APmufAJyWkWZV0dh0EVxeA",
+          "scope": "The target covers only the second question. The first and third questions use different palettes. The registered Trureturing result applies to Conjecture Three on page twenty-seven.",
+          "source_statement": "The second question of Problem One in Section Five on page twenty-five inherits the graph conditions in the opening sentence and asks about the four thresholds one, two, two and four."
+        },
+        "dependencies": "The target imports Mathlib for finite simple graphs, adjacency, degrees, finite sets and extended distance. It contains no hypothesis imported from the unrelated Trureturing refutation.",
+        "domains": "Finite undirected simple graphs may have multiple components. The colors are the fibers of a function to the four-element label type, and the distances are extended naturals.",
+        "evidence": {
+          "audit_sha256": "83303065c95cfb18a9612f8cb31db078264ff830fd116fd141d30290dd298e71",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac0b15e88cddbaf077bcbc07eca91d7295d7cdf2184bc01b835ca0141a587000"
+        },
+        "nonvacuity": "A triangle with one pendant leaf meets every graph premise. Its unique degree-three vertex has a triangle and no degree-three neighbors.",
+        "preparer": "site-publication-10bfb0aa00508e8da81c32cf7dc2a895c064da86",
+        "reviewer": "site-review-roFO-f3l2okv9bIW9Soy6APmufAJyWkWZV0dh0EVxeA",
+        "source_sha256": "ab9ef5b2bff6c15d257848917979a775d0dc62107174759f13e51593d84246d3",
+        "target_digest": "11bb6f8945ebc0167906b77741aa5757316252eaf6a28de5f752ed2ca4e3f3f5"
+      },
       "source": {
         "authors": [
           "Ayman El Zein",
@@ -35,7 +59,7 @@
         "revision": "10bfb0aa00508e8da81c32cf7dc2a895c064da86",
         "sha256": "ab9ef5b2bff6c15d257848917979a775d0dc62107174759f13e51593d84246d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "11bb6f8945ebc0167906b77741aa5757316252eaf6a28de5f752ed2ca4e3f3f5"
     }
   }
