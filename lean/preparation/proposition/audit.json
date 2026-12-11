@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph may be disconnected or contain isolated or degree-one vertices. The local girth hypothesis excludes graphs that have no degree-three vertex.",
+      "clause": "universal-graph-and-existential-coloring",
+      "conclusion": "The positive proposition asserts that every graph in the stated class admits the indicated coloring. A disproof would negate this same proposition.",
+      "definitions": "A finite vertex type with SimpleGraph models a finite undirected irreflexive adjacency relation, so loops and multiple edges are outside the domain.",
+      "dependencies": "Finite types and decidability permit degree and neighbor counts. A finite graph can be relabeled by a finite index type if needed, preserving distances and colorability.",
+      "hypotheses": "The quantified graph must be subcubic and one-saturated, and its maximum local girth at degree-three vertices must equal three.",
+      "nonvacuity": "A triangle with one pendant leaf has exactly one degree-three vertex on the triangle, and this vertex has no degree-three neighbor.",
+      "quantifiers": "The graph and its finite vertex type are universally quantified. The coloring is chosen existentially after the graph and its three graph hypotheses are fixed.",
+      "scope_and_credit": "Page twenty-five of the first version of the El Zein and Mortada preprint poses this universal question as the second part of Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolates and leaves are allowed. On an empty type the pointwise degree bound is vacuous, but the local girth hypothesis still fails.",
+      "clause": "maximum-degree-three",
+      "conclusion": "The pointwise inequalities impose exactly the maximum-degree condition for all graphs admitted to this question.",
+      "definitions": "For a finite simple graph, Lean degree counts its distinct adjacent vertices, giving the vertex degree used on page two.",
+      "dependencies": "The degree check uses the finite adjacency relation of the same graph that is used for saturation, triangles and extended distances.",
+      "hypotheses": "The bound is at most three. It allows degree zero, one and two and leaves the presence of a degree-three vertex to the local girth clause.",
+      "nonvacuity": "A triangle with a pendant leaf contains degrees one, two and three and meets the maximum-degree bound along with the other premises.",
+      "quantifiers": "The degree inequality ranges over every vertex, including vertices that play no role in the saturation or triangle conditions.",
+      "scope_and_credit": "The paper gives the definition of subcubic on page two. The degree bound applies to the second question on page twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Attach one pendant leaf to each of two distinct vertices of a triangle. Each degree-three vertex then has one neighbor of degree three, one of degree two and one of degree one.",
+      "clause": "one-saturation",
+      "conclusion": "The predicate admits each degree-three vertex with zero or one degree-three neighbor and excludes any that has two or more.",
+      "definitions": "The cardinality of the filtered neighbor set expresses the primary definition of one-saturation in the abstract and on page two.",
+      "dependencies": "The cardinality of the filtered neighbor set uses the primary definition. The page-two restatement would require two degree-two neighbors and would exclude the triangle with two leaves just described.",
+      "hypotheses": "At most one degree-three neighbor is allowed at each degree-three vertex. The count condition places no independent restriction on other vertices.",
+      "nonvacuity": "Two disjoint triangles joined by one bridge have one degree-three vertex on each triangle. Each has exactly one degree-three neighbor, so the upper bound can be attained.",
+      "quantifiers": "For every vertex of degree three, its neighbors are counted after restricting the finite neighbor set to vertices of degree three.",
+      "scope_and_credit": "El Zein and Mortada define saturation using a bound in the abstract and the first defining sentence on page two. The question fixes that bound at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No degree-three vertices gives no maximum equal to three. A degree-three vertex on no cycle contributes infinity and cannot satisfy the equality.",
+      "clause": "maximum-local-girth-exactly-three",
+      "conclusion": "The three adjacency witnesses express a triangle through the specified vertex. Irreflexivity of adjacency makes the three vertices pairwise distinct.",
+      "definitions": "Page three defines local girth as the length of a shortest cycle through the vertex and uses infinity when no such cycle exists. Its displayed graph parameter uses the maximum.",
+      "dependencies": "The displayed maximum on page three and the use of a shortest cycle at an arbitrary degree-three vertex on pages six and seven support the universal triangle condition.",
+      "hypotheses": "In a simple graph every finite cycle length is at least three. Therefore a nonempty degree-three set has maximum local girth three exactly when all its members lie in triangles.",
+      "nonvacuity": "In a triangle with one pendant leaf, the degree-three vertex lies on the triangle. The leaf belongs to no cycle and is outside the maximum.",
+      "quantifiers": "The maximum is over degree-three vertices. Lean requires one such vertex and, independently, a triangle witness for every vertex of degree three.",
+      "scope_and_credit": "The review follows the displayed definition by El Zein and Mortada. The following prose can suggest a minimum, which would admit graphs with a degree-three vertex outside all triangles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A class may be empty or a singleton, so it contains no distinct pair to test. The coloring function is not required to be surjective.",
+      "clause": "labeled-palette-and-thresholds",
+      "conclusion": "The existence claim asks for this fixed four-color palette and retains a strict distance threshold of four in its fourth class.",
+      "definitions": "Source class indices one through four correspond to Lean labels zero through three. The branches assign thresholds one, two, two and four, in that order.",
+      "dependencies": "Fin four indexes the labeled classes. The use of a palette with optional colors also agrees with Lemma One, which allows graphs too small to use every listed color.",
+      "hypotheses": "The palette uses two separately labeled colors of threshold two. A pair of vertices assigned to different labels has no same-color separation requirement.",
+      "nonvacuity": "The two threshold-two classes may each be used. On the triangle with a pendant leaf the three triangle vertices can have distinct labels and the leaf a fourth label.",
+      "quantifiers": "A single total function assigns one of four labels to every vertex of the chosen graph. The fibers of that function are the four color classes.",
+      "scope_and_credit": "Problem One on page twenty-five explicitly asks for this palette between two separately punctuated questions. Theorem One only gives threshold three in the fourth class for the corresponding weaker palette.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the threshold fails. Distinct components have infinite distance, so one label can be reused across components without imposing a new finite bound.",
+      "clause": "strict-same-color-distance",
+      "conclusion": "The Lean inequality has the threshold on its left and the distance on its right, which is precisely the source requirement that the distance exceed the threshold.",
+      "definitions": "Lean extended graph distance measures the shortest path for connected pairs and gives infinity when no path exists. The source uses graph distance within a color class.",
+      "dependencies": "The extended metric and ordered extended naturals come from Mathlib. The paper reduces colorability to connected components on page six, consistent with this convention.",
+      "hypotheses": "The strict inequality applies only inside a single class and only to two different vertices. Every palette threshold is a finite integer.",
+      "nonvacuity": "Two adjacent vertices given the same threshold-one color violate the clause because their distance is one. This tests the strict comparison directly.",
+      "quantifiers": "All ordered vertex pairs are covered. The two guards require distinct vertices and equality of their assigned color labels before imposing the inequality.",
+      "scope_and_credit": "The strict same-color inequality is stated on page two by El Zein and Mortada and specialized by the second question on page twenty-five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac0b15e88cddbaf077bcbc07eca91d7295d7cdf2184bc01b835ca0141a587000",
+  "repository": "lean4human/L4H-20261211-105816-380F-ElZeinMortadaProblemOneSecondPackingQuestion",
+  "reviewer_operation": "site-review-roFO-f3l2okv9bIW9Soy6APmufAJyWkWZV0dh0EVxeA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact question is on page twenty-five of the frozen arXiv version. The opening graph conditions apply to each of its three questions. The second explicitly lists thresholds one, two, two and four. The frozen statement and assumptions make the finite simple undirected domain, maximum degree, primary saturation definition, displayed maximum local girth and strict distance rule explicit. Each clause is anchored to a verbatim continuous substring of the frozen manuscript and the corresponding Lean file. The target retains the positive universal question with an existential coloring for each admitted graph.",
+  "source_digest": "ab9ef5b2bff6c15d257848917979a775d0dc62107174759f13e51593d84246d3",
+  "target_id": "proposition"
+}

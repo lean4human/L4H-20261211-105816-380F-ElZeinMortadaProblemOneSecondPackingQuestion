@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every finite, simple, undirected, $1$-saturated subcubic graph $G$ with $g_3(G)=3$ admit a $(1,2,2,4)$-packing coloring?",
+      "id": "universal-graph-and-existential-coloring",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v : V, G.degree v ≤ 3) →\n    (∀ v : V, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 1) →\n    ((∃ v : V, G.degree v = 3) ∧\n      (∀ v : V, G.degree v = 3 →\n        ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v)) →\n    ∃ c : V → Fin 4, ∀ u v : V, u ≠ v → c u = c v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is subcubic if every vertex has degree at most $3$.",
+      "id": "maximum-degree-three",
+      "lean_fragment": "    (∀ v : V, G.degree v ≤ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $1$-saturated if every vertex of degree $3$ has at most one neighbor of degree $3$.",
+      "id": "one-saturation",
+      "lean_fragment": "    (∀ v : V, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local girth of a vertex is the length of a shortest cycle containing it, or $\\infty$ if no such cycle exists. As in the displayed definition in the paper, $g_3(G)$ is the maximum local girth over vertices of degree $3$. Thus $g_3(G)=3$ requires at least one degree-three vertex and requires every degree-three vertex to belong to a triangle.",
+      "id": "maximum-local-girth-exactly-three",
+      "lean_fragment": "    ((∃ v : V, G.degree v = 3) ∧\n      (∀ v : V, G.degree v = 3 →\n        ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a coloring assigns the vertices to four labeled color classes $V_1,V_2,V_3,V_4$, which may be empty. For $S=(s_1,s_2,s_3,s_4)=(1,2,2,4)$, any two distinct vertices $u,v\\in V_i$ must satisfy $d_G(u,v)>s_i$. The two classes with threshold $2$ are separate colors.",
+      "id": "labeled-palette-and-thresholds",
+      "lean_fragment": "        ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v)) →\n    ∃ c : V → Fin 4, ∀ u v : V, u ≠ v → c u = c v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any two distinct vertices $u,v\\in V_i$ must satisfy $d_G(u,v)>s_i$. The two classes with threshold $2$ are separate colors.",
+      "id": "strict-same-color-distance",
+      "lean_fragment": "        ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v)) →\n    ∃ c : V → Fin 4, ∀ u v : V, u ≠ v → c u = c v →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-10bfb0aa00508e8da81c32cf7dc2a895c064da86",
+  "reading": {
+    "en": {
+      "contribution": "The proposed Lean target formalizes that universal question. It expresses the displayed maximum local girth condition by requiring a degree-three vertex and a triangle through every degree-three vertex. It uses extended graph distance for the four labeled color classes.",
+      "credit": "Ayman El Zein and Maidoun Mortada posed the question in the first version of their preprint in 2026. Their same-paper theorem supplies the weaker bound with distance greater than three for the last color.",
+      "motivation": "The first version of the preprint proves a packing bound using four labeled colors for these graphs. The second part of Problem One asks whether the last color can require distance greater than four while the first three retain their thresholds.",
+      "statement": "Does every finite, simple, undirected, $1$-saturated subcubic graph $G$ with $g_3(G)=3$ admit a $(1,2,2,4)$-packing coloring?\n\nSuch a coloring assigns the vertices to four labeled color classes $V_1,V_2,V_3,V_4$, which may be empty. For $S=(s_1,s_2,s_3,s_4)=(1,2,2,4)$, any two distinct vertices $u,v\\in V_i$ must satisfy $d_G(u,v)>s_i$. The two classes with threshold $2$ are separate colors.",
+      "title": "A four-color packing question for one-saturated subcubic graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标将这个全称问题形式化。按原文公式取最大局部围长，要求图中存在三度顶点，且每个三度顶点都在三角形上。四个带标签的颜色类使用扩展图距离。",
+      "credit": "Ayman El Zein 和 Maidoun Mortada 在二〇二六年的预印本第一版提出本小问。同一篇论文中的定理对第四个颜色类证明了距离大于三的较弱要求。",
+      "motivation": "预印本第一版证明了这类图可以用四种带标签的颜色作填充染色。问题一的第二小问考察前三个颜色类的距离要求保持原样时，能否要求第四个颜色类的不同顶点之间的距离大于四。",
+      "statement": "设 $G$ 是有限、简单、无向的 $1$-饱和次三次图，且 $g_3(G)=3$。每个这样的 $G$ 都存在 $(1,2,2,4)$-填充染色吗？\n\n这种染色将顶点分入四个带标签的颜色类 $V_1,V_2,V_3,V_4$，允许颜色类为空。令 $S=(s_1,s_2,s_3,s_4)=(1,2,2,4)$。对每个颜色类 $V_i$ 内的任意两个不同顶点 $u,v$，要求图中距离满足 $d_G(u,v)>s_i$。阈值均为 $2$ 的两个颜色类各使用一种颜色。",
+      "title": "一饱和次三次图的四色填充染色问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-105816-380F-ElZeinMortadaProblemOneSecondPackingQuestion",
+  "review_scope": {
+    "boundary_cases": "Graphs with no degree-three vertices do not have maximum local girth three. Leaves and empty color classes are allowed. Disconnected pairs satisfy any of the finite strict thresholds.",
+    "correspondence": {
+      "conclusion": "The positive Lean target requires a coloring of every graph that satisfies the assumptions, with four distinct label indices and the exact strict distance bounds.",
+      "correspondence": "The finite graph binder and decidable instances allow degree counts. The proof obligations use the triangle form of the maximum equality and extended graph distances on color fibers.",
+      "definitions": "Pages two and three supply the finite simple undirected domain, maximum degree, primary saturation definition, strict same-color separation and displayed maximum of local girths.",
+      "hypotheses": "The Lean assumptions bound every degree by three, bound the number of degree-three neighbors of each degree-three vertex by one, and require a nonempty degree-three set whose vertices all lie in triangles.",
+      "reviewer": "site-review-roFO-f3l2okv9bIW9Soy6APmufAJyWkWZV0dh0EVxeA",
+      "scope": "The target covers only the second question. The first and third questions use different palettes. The registered Trureturing result applies to Conjecture Three on page twenty-seven.",
+      "source_statement": "The second question of Problem One in Section Five on page twenty-five inherits the graph conditions in the opening sentence and asks about the four thresholds one, two, two and four."
+    },
+    "dependencies": "The target imports Mathlib for finite simple graphs, adjacency, degrees, finite sets and extended distance. It contains no hypothesis imported from the unrelated Trureturing refutation.",
+    "domains": "Finite undirected simple graphs may have multiple components. The colors are the fibers of a function to the four-element label type, and the distances are extended naturals.",
+    "nonvacuity": "A triangle with one pendant leaf meets every graph premise. Its unique degree-three vertex has a triangle and no degree-three neighbors.",
+    "preparer": "site-publication-10bfb0aa00508e8da81c32cf7dc2a895c064da86",
+    "reviewer": "site-review-roFO-f3l2okv9bIW9Soy6APmufAJyWkWZV0dh0EVxeA",
+    "source_sha256": "ab9ef5b2bff6c15d257848917979a775d0dc62107174759f13e51593d84246d3",
+    "target_digest": "11bb6f8945ebc0167906b77741aa5757316252eaf6a28de5f752ed2ca4e3f3f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ayman El Zein",
+      "Maidoun Mortada"
+    ],
+    "locator": "Section Five, Problem One, second subquestion, page twenty-five.",
+    "path": "README.md",
+    "prior_credit": "Ayman El Zein and Maidoun Mortada posed this question in the first version of their preprint.",
+    "revision": "10bfb0aa00508e8da81c32cf7dc2a895c064da86",
+    "sha256": "ab9ef5b2bff6c15d257848917979a775d0dc62107174759f13e51593d84246d3"
+  },
+  "source_digest": "ab9ef5b2bff6c15d257848917979a775d0dc62107174759f13e51593d84246d3",
+  "sources": {
+    "README.md": {
+      "sha256": "ab9ef5b2bff6c15d257848917979a775d0dc62107174759f13e51593d84246d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n      (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∀ v : V, G.degree v ≤ 3) →\n    (∀ v : V, G.degree v = 3 →\n      ((G.neighborFinset v).filter (fun u => G.degree u = 3)).card ≤ 1) →\n    ((∃ v : V, G.degree v = 3) ∧\n      (∀ v : V, G.degree v = 3 →\n        ∃ x y : V, G.Adj v x ∧ G.Adj x y ∧ G.Adj y v)) →\n    ∃ c : V → Fin 4, ∀ u v : V, u ≠ v → c u = c v →\n      (if c u = 0 then (1 : ℕ∞) else if c u = 3 then 4 else 2) < G.edist u v\n",
+    "state": "preparing",
+    "target_digest": "11bb6f8945ebc0167906b77741aa5757316252eaf6a28de5f752ed2ca4e3f3f5"
+  },
+  "target_id": "proposition"
+}
