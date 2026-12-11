@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-105816-380F-ElZeinMortadaProblemOneSecondPackingQuestion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite, simple, undirected, $1$-saturated subcubic graph $G$ with $g_3(G)=3$ admit a $(1,2,2,4)$-packing coloring?\n\nSuch a coloring assigns the vertices to four labeled color classes $V_1,V_2,V_3,V_4$, which may be empty. For $S=(s_1,s_2,s_3,s_4)=(1,2,2,4)$, any two distinct vertices $u,v\\in V_i$ must satisfy $d_G(u,v)>s_i$. The two classes with threshold $2$ are separate colors.",
+          "title": "A four-color packing question for one-saturated subcubic graphs",
+          "value": "The question asks whether one of the packing classes in the four-color bound can be required to have greater separation while preserving the other three classes."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有限、简单、无向的 $1$-饱和次三次图，且 $g_3(G)=3$。每个这样的 $G$ 都存在 $(1,2,2,4)$-填充染色吗？\n\n这种染色将顶点分入四个带标签的颜色类 $V_1,V_2,V_3,V_4$，允许颜色类为空。令 $S=(s_1,s_2,s_3,s_4)=(1,2,2,4)$。对每个颜色类 $V_i$ 内的任意两个不同顶点 $u,v$，要求图中距离满足 $d_G(u,v)>s_i$。阈值均为 $2$ 的两个颜色类各使用一种颜色。",
+          "title": "一饱和次三次图的四色填充染色问题",
+          "value": "该问题考察能否在保留其余三个颜色类的距离要求时，提高四色填充染色中一个颜色类的距离要求。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ayman El Zein",
+          "Maidoun Mortada"
+        ],
+        "locator": "Section Five, Problem One, second subquestion, page twenty-five.",
+        "path": "README.md",
+        "prior_credit": "Ayman El Zein and Maidoun Mortada posed this question in the first version of their preprint.",
+        "revision": "10bfb0aa00508e8da81c32cf7dc2a895c064da86",
+        "sha256": "ab9ef5b2bff6c15d257848917979a775d0dc62107174759f13e51593d84246d3"
+      },
+      "state": "preparing",
+      "target_digest": "11bb6f8945ebc0167906b77741aa5757316252eaf6a28de5f752ed2ca4e3f3f5"
+    }
+  }
 }
